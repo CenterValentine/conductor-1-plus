@@ -1,0 +1,20 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model ContentAutosave {
+  id         String   @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  contentId  String   @db.Uuid
+  tiptapJson Json
+  markdown   String   @db.Text
+  updatedAt  DateTime @updatedAt @db.Timestamptz(6)
+  createdAt  DateTime @default(now()) @db.Timestamptz(6)
+
+  @@unique([contentId])
+  @@index([updatedAt])
+}
